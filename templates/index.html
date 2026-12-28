@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Not Hesaplayıcı</title>
+</head>
+<body>
+  <h1>Finalden kaç almalıyım?</h1>
+
+  <form method="get">
+    <p><label>Vize notu: <input type="number" name="vize" min="0" max="100" step="any" required></label></p>
+    <p><label>Vize ağırlığı (%): <input type="number" name="agirlik" min="0" max="99" value="40" required></label></p>
+    <p><label>Geçme notu: <input type="number" name="gecme" min="0" max="100" value="60" required></label></p>
+    <p><label>Final barajı: <input type="number" name="baraj" min="0" max="100" value="50" required></label></p>
+    <button type="submit">Hesapla</button>
+  </form>
+</body>
+</html>
