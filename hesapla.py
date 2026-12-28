@@ -1,10 +1,12 @@
 VIZE_AGIRLIK = 0.4
 GECME_NOTU = 60
+FINAL_BARAJI = 50
 
 
-def gereken_not(vize, vize_agirlik, gecme_notu):
+def gereken_not(vize, vize_agirlik, gecme_notu, baraj=0):
     """Dersi geçmek için finalden alınması gereken notu döndürür."""
-    return (gecme_notu - vize * vize_agirlik) / (1 - vize_agirlik)
+    hesap = (gecme_notu - vize * vize_agirlik) / (1 - vize_agirlik)
+    return max(hesap, baraj)
 
 
 def not_al(mesaj):
@@ -21,12 +23,13 @@ def not_al(mesaj):
         print("Not 0 ile 100 arasında olmalı.")
 
 
-vize = not_al("Vize notun: ")
-gereken = gereken_not(vize, VIZE_AGIRLIK, GECME_NOTU)
+if __name__ == "__main__":
+    vize = not_al("Vize notun: ")
+    gereken = gereken_not(vize, VIZE_AGIRLIK, GECME_NOTU, FINAL_BARAJI)
 
-if gereken > 100:
-    print("Bu vize notuyla dersi geçmek mümkün değil.")
-elif gereken <= 0:
-    print("Geçme notuna zaten ulaştın.")
-else:
-    print(f"Finalden en az {gereken:.1f} almalısın.")
+    if gereken > 100:
+        print("Bu vize notuyla dersi geçmek mümkün değil.")
+    elif gereken <= 0:
+        print("Geçme notuna zaten ulaştın.")
+    else:
+        print(f"Finalden en az {gereken:.1f} almalısın.")
