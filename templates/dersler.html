@@ -23,6 +23,9 @@
       <button>Sil</button>
     </form>
   {% endfor %}
+  {% if ortalama is not none %}
+    <p><strong>Dönem ortalaman: {{ "%.2f"|format(ortalama) }}</strong></p>
+  {% endif %}
   <p><a href="/">Final hesaplayıcıya dön</a></p>
 </body>
 </html>

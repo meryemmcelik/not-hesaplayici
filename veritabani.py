@@ -12,6 +12,7 @@ def calistir(sorgu, degerler=()):
 def tablo_olustur():
     calistir("""CREATE TABLE IF NOT EXISTS dersler (
         id INTEGER PRIMARY KEY,
+        sahip TEXT NOT NULL,
         ad TEXT NOT NULL,
         kredi INTEGER NOT NULL,
         harf TEXT NOT NULL
