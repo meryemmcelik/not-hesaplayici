@@ -1,4 +1,6 @@
-from flask import Flask, render_template, request
+from flask import Flask, redirect, render_template, request, url_for
+
+from veritabanı import calistir, tablo_olustur
 
 from hesapla import gereken_not
 
@@ -33,7 +35,31 @@ def ana_sayfa():
             hata = "Lütfen tüm alanlara geçerli değerler gir."
 
     return render_template("index.html", sonuc=sonuc, hata=hata)
+HARFLER = ["AA", "BA", "BB", "CB", "CC", "DC", "DD", "FD", "FF"]
+tablo_olustur()
 
+
+@app.route("/dersler", methods=["GET", "POST"])
+def dersler():
+    hata = None
+    if request.method == "POST":
+        ad = request.form["ad"].strip()
+        kredi = request.form["kredi"]
+        harf = request.form["harf"]
+        if ad and kredi.isdecimal() and 1 <= int(kredi) <= 30 and harf in HARFLER:
+            calistir("INSERT INTO dersler (ad, kredi, harf) VALUES (?, ?, ?)",
+                     (ad, int(kredi), harf))
+            return redirect(url_for("dersler"))
+        hata = "Bilgileri kontrol et."
+
+    liste = calistir("SELECT id, ad, kredi, harf FROM dersler")
+    return render_template("dersler.html", dersler=liste, harfler=HARFLER, hata=hata)
+
+
+@app.route("/sil/<int:ders_id>", methods=["POST"])
+def sil(ders_id):
+    calistir("DELETE FROM dersler WHERE id = ?", (ders_id,))
+    return redirect(url_for("dersler"))
 
 if __name__ == "__main__":
     app.run(debug=True, port=5001)
